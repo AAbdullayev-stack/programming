@@ -25,6 +25,13 @@ import 'structural/decorator/express_delivery_decorator.dart';
 import 'structural/decorator/gift_wrap_decorator.dart';
 import 'structural/decorator/order.dart';
 import 'structural/facade/travel_facade.dart';
+import 'structural/flyweight/block_factory.dart';
+import 'structural/flyweight/world.dart';
+import 'structural/proxy/bank_app.dart';
+import 'behavioral/chain_of_responsibility/chat_bot.dart';
+import 'behavioral/chain_of_responsibility/manager.dart';
+import 'behavioral/chain_of_responsibility/operator.dart';
+import 'behavioral/chain_of_responsibility/ticket.dart';
 
 // ---------- creational ----------
 
@@ -119,4 +126,46 @@ void runFacadeDemo() {
   travel.bookTrip(city: 'Tashkent', hotel: 'Hilton', amount: 5000000);
   emit('---');
   travel.cancelTrip(city: 'Tashkent', hotel: 'Hilton', amount: 5000000);
+}
+
+void runFlyweightDemo() {
+  BlockFactory.clear();
+
+  final world = World()
+    ..addBlock(0, 0, 0, 'Grass')
+    ..addBlock(1, 0, 0, 'Grass')
+    ..addBlock(2, 0, 0, 'Stone')
+    ..addBlock(3, 0, 0, 'Grass')
+    ..addBlock(4, 0, 0, 'Dirt');
+
+  world.render();
+
+  emit('---');
+  emit('Jami bloklar: ${world.blockCount}');
+  emit('Noyob BlockType obyektlari: ${BlockFactory.typeCount}');
+
+  final blocks = world.blocks;
+  emit('Grass(0) == Grass(1): ${blocks[0].type == blocks[1].type}');
+  emit('Grass(0) == Grass(3): ${blocks[0].type == blocks[3].type}');
+  emit('Grass(0) == Stone(2): ${blocks[0].type == blocks[2].type}');
+}
+
+void runProxyDemo() => BankApp().run();
+
+// ---------- behavioral ----------
+
+void runChainOfResponsibilityDemo() {
+  final bot = ChatBot();
+  bot.setNext(Operator()).setNext(Manager());
+
+  final tickets = [
+    Ticket(1, "Parolni qanday o'zgartiraman?", 1),
+    Ticket(2, "To'lov o'tmadi", 2),
+    Ticket(3, 'Pulni qaytarish', 3),
+    Ticket(4, "Ma'lumotlar sizib chiqdi", 4),
+  ];
+
+  for (final ticket in tickets) {
+    bot.handle(ticket);
+  }
 }

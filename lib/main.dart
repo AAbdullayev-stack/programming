@@ -36,6 +36,12 @@ class HomePage extends StatelessWidget {
     ('Composite', runCompositeDemo),
     ('Decorator', runDecoratorDemo),
     ('Facade', runFacadeDemo),
+    ('Flyweight', runFlyweightDemo),
+    ('Proxy', runProxyDemo),
+  ];
+
+  static final List<(String, VoidCallback)> _behavioral = [
+    ('Chain of Responsibility', runChainOfResponsibilityDemo),
   ];
 
   void _run(VoidCallback demo) {
